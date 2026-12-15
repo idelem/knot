@@ -143,7 +143,8 @@ function render(){
   sd.innerHTML='<h4 title="'+L('side')+'">'+svg(IC.pin)+'</h4>';B.side.c.forEach(c=>sd.append(row(c,'side','',['side'],1)));
   sd.insertAdjacentHTML('beforeend','<div class="meta"><button id="adds" title="'+L('adds')+'">'+svg(IC.plus)+'</button></div>');
   slack()}
-const slack=()=>{const k=$('#slack');if(!k)return;k.style.height='0';k.style.height=main.offsetHeight>sc.clientHeight*.6?'45vh':'0'};
+const isFull=()=>main.offsetHeight>=sc.clientHeight;
+const slack=()=>{const k=$('#slack');if(!k)return;if(isFull()){k.style.height='0px';return}k.style.height=main.offsetHeight>sc.clientHeight*.6?'45vh':'0px'};
 function row(id,p,g,path,s){
   const b=B[id],el=document.createElement('div'),l=document.createElement('div');l.className='line';
   const loop=path.includes(id),has=b.c.length>0,fold=s?!b.sx:!!b.f,m0=s&&/^\[\[([\w-]+)\|[^\]]*\]\]$/.exec(b.t.trim()),dg=m0&&B[m0[1]]?m0[1]:id;
@@ -156,7 +157,7 @@ function row(id,p,g,path,s){
 // editing
 const fit=t=>{const m=/^(#{1,3}) /.exec(t.value);t.dataset.h=m?m[1].length:'';t.style.height='auto';t.style.height=t.scrollHeight+'px'};
 function unedit(ta){const id=ta.dataset.id,d=document.createElement('div');d.className='txt'+(ta.dataset.p===''?' foc':'');d.style.flex=1;Object.assign(d.dataset,{id,p:ta.dataset.p,g:ta.dataset.g,s:ta.dataset.s});d.innerHTML=rich(B[id].t);ta.replaceWith(d)}
-const center=el=>{const r=el.getBoundingClientRect(),c=sc.getBoundingClientRect();if(el.closest('#side'))return;sc.scrollBy({top:r.top+r.height/2-(c.top+c.height/2),behavior:'smooth'})};
+const center=el=>{if(el.closest('#side')||isFull())return;const r=el.getBoundingClientRect(),c=sc.getBoundingClientRect();sc.scrollBy({top:r.top+r.height/2-(c.top+c.height/2),behavior:'smooth'})};
 function startEdit(d,quiet,off){
   if(!quiet)snap();typed=false;
   const id=d.dataset.id,ta=document.createElement('textarea');
