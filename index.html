@@ -62,7 +62,7 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
 <div id="bar"><input id="q" autocomplete="off"></div>
 <div id="res" hidden></div><div id="pop" hidden></div><div id="vp" hidden></div><div id="theme"></div><div id="toast" hidden></div>
 <div id="modal"><div><p id="mp"></p><textarea id="jt"></textarea><p><button id="load"></button><button id="close"></button></p></div></div>
-<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.544.0/dist/umd/lucide.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),main=$('#main'),sd=$('#side'),sc=$('#scroll'),KEY='knot-db';
 let db=null;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -213,7 +213,7 @@ function render(){
   main.insertAdjacentHTML('beforeend',chips('↑',L('par'),parents(fid).filter(p=>p!=='side'))+propsHtml(fid)+sameHtml(fid)+refsHtml(fid)+'<div id="slack"></div>');
   sd.innerHTML='<h4 title="'+L('side')+'">'+svg(IC.pin)+'</h4>';B.side.c.forEach(c=>sd.append(row(c,'side','',['side'],1)));
   sd.insertAdjacentHTML('beforeend','<div class="meta"><button id="adds" title="'+L('adds')+'">'+svg(IC.plus)+'</button></div>');
-  if(view.list)listView();slack();if(window.lucide)lucide.createIcons()}
+  if(view.list)listView();slack();if(window.lucide){lucide.createIcons();document.querySelectorAll('i[data-lucide]').forEach(i=>{i.title=i.dataset.lucide+' ?';i.textContent='\u25cc'})}}
 const slack=()=>{const k=$('#slack');if(k)k.style.height='0'};
 function row(id,p,g,path,s){
   const b=B[id],el=document.createElement('div'),l=document.createElement('div');l.className='line';
