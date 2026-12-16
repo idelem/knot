@@ -26,6 +26,8 @@ textarea[data-h="1"]{font-size:1.5em}textarea[data-h="2"]{font-size:1.25em}texta
 .fold{flex:none;width:14px;text-align:center;color:var(--dim);font-size:11px;cursor:pointer;opacity:0;line-height:2.4}.line:hover .fold{opacity:1}
 .dot{flex:none;width:18px;text-align:center;color:var(--dim);cursor:pointer;user-select:none}.dot:hover{color:var(--hl)}.dot.fd{color:var(--hl)}
 .kids{margin-left:20px}.unl{flex:none;width:20px;opacity:0;color:var(--dim);cursor:pointer}.line:hover .unl{opacity:1}.unl:hover{color:var(--hl)}.unl svg{width:13px;height:13px;margin:6px auto 0}#side .fold{opacity:.7}
+.st{flex:none;width:22px;text-align:center;cursor:pointer;user-select:none;color:var(--dim)}.st:hover{color:var(--hl)}.st.dn{color:var(--hl)}.txt.done .ln:first-child{color:var(--dim);text-decoration:line-through}.pr{color:var(--dim)}.pk{opacity:.7}.bd{flex:none;margin-left:8px;color:var(--dim);font-size:12px;align-self:center;cursor:pointer}.bd:hover{color:var(--hl)}
+.pl{display:flex;gap:12px;align-items:baseline}.pkey{color:var(--dim);min-width:4.5em}.xp{opacity:0;cursor:pointer;color:var(--dim)}.pl:hover .xp{opacity:1}.xp:hover{color:var(--hl)}#addprow input{background:var(--faint);border:0;padding:2px 8px;outline:0;width:140px;font-size:13px}
 .ref{color:var(--hl);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .ext{color:var(--hl);text-decoration:overline}
 .txt code{background:var(--faint);padding:0 4px;font-size:.9em}
@@ -40,7 +42,7 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
 #crumbs{display:flex;gap:6px;color:var(--dim);font-size:13px;overflow:hidden;white-space:nowrap}
 #crumbs a{cursor:pointer}#crumbs a:hover{color:var(--hl)}
 #q{width:min(420px,80vw);text-align:center;background:var(--faint);border:0;padding:4px 10px;outline:0}
-#pop,#res,#theme,#toast{position:fixed;z-index:9;background:var(--faint);min-width:260px;max-width:440px;max-height:300px;overflow:auto;font-size:14px}
+#pop,#res,#theme,#toast,#vp{position:fixed;z-index:9;background:var(--faint);min-width:260px;max-width:440px;max-height:300px;overflow:auto;font-size:14px}
 #res{bottom:48px;left:50%;transform:translateX(-50%)}#theme{top:42px;right:14px}
 #toast{left:50%;bottom:54px;transform:translateX(-50%);padding:6px 14px;background:var(--fg);color:var(--bg)}#toast button{color:var(--bg);text-decoration:underline}
 .it{padding:5px 10px;cursor:pointer}.it.on,.it:hover{background:var(--sel)}.it small{display:block;color:var(--dim);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -56,7 +58,7 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
 <div id="scroll"><div id="main"></div></div>
 <div id="top"><div id="crumbs"></div><button id="today"></button><div id="tr"><button id="back"></button><button id="fwd"></button><button id="th"></button><button id="data"></button></div></div>
 <div id="bar"><input id="q" autocomplete="off"></div>
-<div id="res" hidden></div><div id="pop" hidden></div><div id="theme"></div><div id="toast" hidden></div>
+<div id="res" hidden></div><div id="pop" hidden></div><div id="vp" hidden></div><div id="theme"></div><div id="toast" hidden></div>
 <div id="modal"><div><p id="mp"></p><textarea id="jt"></textarea><p><button id="load"></button><button id="close"></button></p></div></div>
 <script>
 const $=s=>document.querySelector(s),main=$('#main'),sd=$('#side'),sc=$('#scroll'),KEY='knot-db';
@@ -66,8 +68,8 @@ const B=db.b,now=()=>Date.now(),uid=()=>Math.random().toString(36).slice(2,8)+no
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
 const mk=(t='')=>{const id=uid();B[id]={t,c:[],ct:now(),ut:now()};return id};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const T={zh:{today:'今天',back:'后退',fwd:'前进',theme:'主题与语言',data:'数据',search:'搜索 (Ctrl+K 或 /)',pin:'钉到侧边栏',unpin:'取消钉住',addk:'添加子节点',adds:'添加到侧边栏',par:'父节点',refs:'被引用于',time:'创建 → 更新',side:'侧边栏',nopar:'无父节点',newb:'新建',sub:'选中的节点将作为子树挂到这里',undone:'已撤销',redone:'已重做',deleted:'已删除',unl:'从此处移除（节点保留，可搜索找回）',unlinked:'已解除链接',cyc:'已断开循环链接：',undo:'撤销',json:'JSON 数据：复制备份，或粘贴后载入（会覆盖当前数据）。',load:'载入',close:'关闭',bad:'格式不对：需要 {"b":{...}} 形式的 JSON',bg:'背景',fg:'文字',hl:'高亮',pre:{浅:'浅',深:'深',琥珀:'琥珀'}},
- en:{today:'Today',back:'Back',fwd:'Forward',theme:'Theme & language',data:'Data',search:'Search (Ctrl+K or /)',pin:'Pin to sidebar',unpin:'Unpin',addk:'Add child',adds:'Add to sidebar',par:'Parents',refs:'Referenced by',time:'Created → Updated',side:'Sidebar',nopar:'no parent',newb:'New',sub:'The chosen node will be attached here as a subtree',undone:'Undone',redone:'Redone',deleted:'Deleted',unl:'Detach from here (node is kept; find it via search)',unlinked:'Detached',cyc:'Cycle links removed: ',undo:'Undo',json:'JSON data: copy to back up, or paste and load (replaces current data).',load:'Load',close:'Close',bad:'Invalid format: expected JSON like {"b":{...}}',bg:'Background',fg:'Text',hl:'Highlight',pre:{浅:'Light',深:'Dark',琥珀:'Amber'}}};
+const T={zh:{today:'今天',back:'后退',fwd:'前进',theme:'主题与语言',data:'数据',search:'搜索 (Ctrl+K 或 /)',pin:'钉到侧边栏',unpin:'取消钉住',addk:'添加子节点',adds:'添加到侧边栏',par:'父节点',refs:'被引用于',time:'创建 → 更新',side:'侧边栏',nopar:'无父节点',newb:'新建',sub:'选中的节点将作为子树挂到这里',undone:'已撤销',redone:'已重做',deleted:'已删除',unl:'从此处移除（节点保留，可搜索找回）',unlinked:'已解除链接',delp:'移除这个属性',lit:'纯文本',addp:'添加属性',pkey:'属性名',pval:'值（搜索节点）',cyc:'已断开循环链接：',tkhelp:'左键点前面的图标：完成/恢复；右键：按 states 的顺序切换。编辑时按 Ctrl+Enter 把当前节点变成任务。改本节点的属性即可自定义状态、完成状态和图标；任何带 trait:: 的节点都是一个定义。',undo:'撤销',json:'JSON 数据：复制备份，或粘贴后载入（会覆盖当前数据）。',load:'载入',close:'关闭',bad:'格式不对：需要 {"b":{...}} 形式的 JSON',bg:'背景',fg:'文字',hl:'高亮',pre:{浅:'浅',深:'深',琥珀:'琥珀'}},
+ en:{today:'Today',back:'Back',fwd:'Forward',theme:'Theme & language',data:'Data',search:'Search (Ctrl+K or /)',pin:'Pin to sidebar',unpin:'Unpin',addk:'Add child',adds:'Add to sidebar',par:'Parents',refs:'Referenced by',time:'Created → Updated',side:'Sidebar',nopar:'no parent',newb:'New',sub:'The chosen node will be attached here as a subtree',undone:'Undone',redone:'Redone',deleted:'Deleted',unl:'Detach from here (node is kept; find it via search)',unlinked:'Detached',delp:'Remove this property',lit:'Plain text',addp:'Add property',pkey:'key',pval:'value (search nodes)',cyc:'Cycle links removed: ',tkhelp:'Left-click the icon: complete / restore. Right-click: cycle through states in order. Press Ctrl+Enter while editing to turn a node into a task. Edit the properties of this node to customize states, done states and icons; any node with trait:: is a definition.',undo:'Undo',json:'JSON data: copy to back up, or paste and load (replaces current data).',load:'Load',close:'Close',bad:'Invalid format: expected JSON like {"b":{...}}',bg:'Background',fg:'Text',hl:'Highlight',pre:{浅:'Light',深:'Dark',琥珀:'Amber'}}};
 let LANG=db.lang||(/^zh/.test(navigator.language)?'zh':'en');
 const L=k=>T[LANG][k],svg=p=>`<svg viewBox="0 0 16 16">${p}</svg>`;
 const IC={back:'<path d="M10 3L5 8l5 5"/>',fwd:'<path d="M6 3l5 5-5 5"/>',today:'<circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/>',th:'<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/>',data:'<ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4"/>',pin:'<path d="M9.5 2.5l4 4-2 1-2 2 .5 3-1 1-2.5-2.5L3 14.5l-.5-.5 3.5-3.5L3.5 8l1-1 3 .5 2-2z"/>',plus:'<path d="M8 3v10M3 8h10"/>'};
@@ -76,7 +78,7 @@ function applyLang(){document.documentElement.lang=LANG;[['today','today'],['bac
 const dayId=()=>{const d=new Date(now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);if(!B['d'+d])B['d'+d]={t:d,c:[],ct:now(),ut:now()};if(!B.side)B.side={t:'sidebar',c:[]};return 'd'+d};
 const lab=(id,n=40)=>((B[id]&&B[id].t)||'').replace(/^#+ /,'').split('\n')[0].slice(0,n)||'∅';
 const parents=id=>Object.keys(B).filter(k=>B[k].c.includes(id));
-const refsTo=id=>Object.keys(B).filter(k=>B[k].t.includes('[['+id+'|'));
+const refsTo=id=>Object.keys(B).filter(k=>B[k].t.includes('[['+id+'|')||(B[k].m||[]).some(x=>x[1]===id));
 const inSub=(a,b,seen=new Set())=>{if(a===b)return true;if(seen.has(a))return false;seen.add(a);return B[a].c.some(c=>inSub(c,b,seen))};
 const canChild=(p,x)=>B[p]&&B[x]&&x!==p&&!B[p].c.includes(x)&&!inSub(x,p);
 const sideSet=()=>{const s=new Set(),w=id=>{B[id].c.forEach(c=>{if(B[c]&&!s.has(c)){s.add(c);w(c)}})};if(B.side)w('side');return s};
@@ -89,6 +91,39 @@ const ctx=id=>parents(id).filter(p=>p!=='side').map(p=>lab(p,18)).join(' ‹ ');
 const fmt=t=>t?new Date(t).toLocaleString(LANG==='zh'?'zh-CN':'en-GB',{hour12:false}).slice(0,-3):'—';
 
 // markdown
+const PR=/^([\w\u4e00-\u9fff-]+):: ?(.*)$/;
+const props=t=>{const o={};t.split('\n').slice(1).forEach(l=>{const m=PR.exec(l);if(m)o[m[1]]=m[2].trim()});return o};
+const list=v=>(v||'').split(/[,，]\s*/).map(s=>s.trim()).filter(Boolean);
+const refIds=v=>[...(v||'').matchAll(/\[\[([\w-]+)\|/g)].map(m=>m[1]);
+let TR=[];
+function loadTraits(){TR=[];for(const k in B){if(!B[k].t.includes('trait::'))continue;const P=props(B[k].t);if(!P.trait)continue;const st=refIds(P.states),rd=P.render||(st.length?'state':'badge');if(rd==='state'&&!st.length)continue;TR.push({name:P.trait,id:k,match:P.match||P.trait,render:rd,states:st,done:new Set(refIds(P.done)),icons:list(P.icons),label:P.label||'{name}'})}}
+const activeTraits=b=>TR.filter(d=>(b.m||[]).some(x=>x[0]===d.match)).map(d=>({d,v:b.m.find(x=>x[0]===d.match)[1]}));
+const vlab=(v,n=60)=>v&&v[0]==='='?v.slice(1,n+1):lab(v,n);
+const getm=(id,key)=>{const x=(B[id].m||[]).find(a=>a[0]===key);return x&&x[1]};
+function propsHtml(id){const m=B[id].m||[];return '<div class="meta" id="props">'+m.map(([k,v],i)=>{const d=TR.find(x=>x.match===k&&x.render==='state');return `<div class="pl"><span class="pkey">${esc(k)}</span>${v[0]==='='?`<span>${esc(vlab(v))}</span>`:`<a class="ref" data-go="${v}">${d?esc(icon(d,v))+' ':''}${esc(lab(v,60))}</a>`}<span class="xp" data-delp="${i}" title="${esc(L('delp'))}">\u00d7</span></div>`}).join('')+`<div id="addprow"><button id="addp" title="${esc(L('addp'))}">${svg(IC.plus)}</button></div></div>`}
+function addp(){const r=$('#addprow');
+  r.innerHTML=`<input id="pk" list="kl" placeholder="${esc(L('pkey'))}"><datalist id="kl">${[...new Set(TR.map(d=>d.match))].map(k=>`<option value="${esc(k)}">`).join('')}</datalist> <input id="pv" placeholder="${esc(L('pval'))}">`;
+  const pk=$('#pk'),pv=$('#pv'),vp=$('#vp');let items=[],sel=0;pk.focus();
+  const draw=()=>{const q=pv.value,ql=q.toLowerCase(),d=TR.find(x=>x.match===pk.value.trim()&&x.render==='state');
+    items=[...(d?d.states.filter(s=>lab(s).toLowerCase().includes(ql)):[]),...search(q,6,hist[hi])].filter((v,i,a)=>a.indexOf(v)===i);
+    vp.innerHTML=items.map((id,i)=>`<div class="it ${i===sel?'on':''}" data-vp="${i}">${itemHtml(id)}</div>`).join('')+(q.trim()?`<div class="it ${sel===items.length?'on':''}" data-vp="${items.length}"><b>\uff0b ${L('newb')} \u201c${esc(q)}\u201d</b></div>`:'')+(q.trim()?`<div class="it ${sel===items.length+1?'on':''}" data-vp="${items.length+1}"><b>\uff1d ${L('lit')} \u201c${esc(q)}\u201d</b></div>`:'');
+    const b=pv.getBoundingClientRect();vp.style.left=b.left+'px';vp.style.top=(b.bottom+304>innerHeight?Math.max(0,b.top-304):b.bottom+4)+'px';vp.hidden=false};
+  const fin=i=>{const k=pk.value.trim();if(!k)return pk.focus();snap();let v=items[i];
+    if(v==null){const q=pv.value.trim();if(!q)return;if(i===items.length+1)v='='+q;else if(/^\d{4}-\d{2}-\d{2}$/.test(q)){v='d'+q;if(!B[v])B[v]={t:q,c:[],ct:now(),ut:now()}}else v=mk(q)}
+    const f=hist[hi],m=B[f].m=B[f].m||[],isSt=TR.some(x=>x.match===k&&x.render==='state'),e=isSt&&m.find(a=>a[0]===k);e?e[1]=v:m.push([k,v]);B[f].ut=now();vp.hidden=true;render()};
+  vp.onmousedown=e=>{e.preventDefault();const t=e.target.closest('[data-vp]');if(t)fin(+t.dataset.vp)};
+  pk.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pv.focus()}else if(e.key==='Escape')render()};
+  pv.oninput=()=>{sel=0;draw()};pv.onfocus=draw;
+  pv.onblur=()=>setTimeout(()=>{const a=document.activeElement;if(a!==pk&&a!==pv)vp.hidden=true},150);
+  pv.onkeydown=e=>{const n=items.length+(pv.value.trim()?2:0);
+    if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%(n||1);draw()}else if(e.key==='ArrowUp'){e.preventDefault();sel=(sel+n-1)%(n||1);draw()}
+    else if(e.key==='Enter'){e.preventDefault();fin(sel)}else if(e.key==='Escape'){vp.hidden=true;render()}}}
+const icon=(d,v)=>d.icons[d.states.indexOf(v)]||(d.states.indexOf(v)<0?'\u25cc':d.done.has(v)?'\u25cf':'\u25cb');
+const setPT=(t,key,val)=>{const a=t.split('\n');let hit=false;for(let i=1;i<a.length;i++){const m=PR.exec(a[i]);if(m&&m[1]===key){a[i]=key+':: '+val;hit=true}}if(!hit)a.push(key+':: '+val);return a.join('\n')};
+function setProp(id,key,val){snap();const m=B[id].m=B[id].m||[],x=m.find(a=>a[0]===key);x?x[1]=val:m.push([key,val]);B[id].ut=now();render()}
+function taskKey(ta){const d=TR.find(x=>x.render==='state');if(!d)return;const cur=getm(ta.dataset.id,d.match);
+  const v=cur===undefined?d.states[0]:d.done.has(cur)?d.states[0]:(d.states.find(s=>d.done.has(s))||d.states[d.states.length-1]);
+  snap();const mm=B[ta.dataset.id].m=B[ta.dataset.id].m||[],xx=mm.find(a=>a[0]===d.match);xx?xx[1]=v:mm.push([d.match,v]);B[ta.dataset.id].ut=now();save();toast(icon(d,v)+' '+lab(v))}
 function inl(t){
   const code=[];
   let s=esc(t).replace(/`([^`]+)`/g,(m,c)=>'\u0001'+(code.push(c)-1)+'\u0001');
@@ -98,10 +133,11 @@ function inl(t){
    .replace(/\u0001(\d+)\u0001/g,(m,i)=>'<code>'+code[i]+'</code>');
   return s}
 function rich(t){if(!t)return '';let code=false;
-  return t.split('\n').map(ln=>{
+  return t.split('\n').map((ln,ix)=>{
     if(/^```/.test(ln)){code=!code;return `<div class="cf">${esc(ln)||'<br>'}</div>`}
     if(code)return `<div class="cl">${esc(ln)||'<br>'}</div>`;
     let m,c='',h;
+    if(ix>0&&(m=PR.exec(ln)))return `<div class="ln pr"><span class="pk">${esc(m[1])}::</span> ${inl(m[2])}</div>`;
     if(m=/^(#{1,3}) /.exec(ln)){c='h'+m[1].length;h=inl(ln.slice(m[0].length))}
     else if(m=/^> /.exec(ln)){c='q';h=inl(ln.slice(2))}
     else if(/^---+$/.test(ln)){c='hr';h='———'}
@@ -130,10 +166,15 @@ function themeUI(){const p=$('#theme'),t=db.theme;
 // nav
 if(!db.sv){if(B.side)B.side.c=[];db.sv=1}
 fixCycles();let hist=[dayId()],hi=0;
+if(!db.tk){B['trait-task']={t:'Task\ntrait:: task\nmatch:: status\nrender:: state\nstates:: todo, doing, done, cancelled\ndone:: done, cancelled\nicons:: \u25cb, \u25d0, \u25cf, \u2715',c:[mk(L('tkhelp'))],ct:now(),ut:now()};B.side.c.push(mk('[[trait-task|Task]]'));db.tk=1}
+if(db.tk2!==1){const sn=['todo','doing','done','cancelled'].map(x=>mk(x)),tl=i=>'[['+sn[i]+'|'+B[sn[i]].t+']]';
+  const tx='Task\ntrait:: task\nmatch:: status\nrender:: state\nstates:: '+sn.map((x,i)=>tl(i)).join(', ')+'\ndone:: '+tl(2)+', '+tl(3)+'\nicons:: \u25cb, \u25d0, \u25cf, \u2715';
+  if(B['trait-task']){B['trait-task'].t=tx;B['trait-task'].c=[...B['trait-task'].c,...sn]}else{B['trait-task']={t:tx,c:[mk(L('tkhelp')),...sn],ct:now(),ut:now()};B.side.c.push(mk('[[trait-task|Task]]'))}
+  db.tk=db.tk2=1}
 const go=id=>{if(!B[id])return;hist=hist.slice(0,hi+1);if(hist[hi]!==id){hist.push(id);hi++}render();sc.scrollTop=0};
 function render(){
   const fid=hist[hi];if(!B[fid]||fid==='side'){hist=[dayId()];hi=0;return render()}
-  save();main.replaceChildren();
+  save();loadTraits();main.replaceChildren();
   $('#crumbs').innerHTML=hist.slice(0,hi+1).slice(-5).map((id,i,a)=>`<a data-hi="${hi-a.length+1+i}">${esc(lab(id,14))}</a>`).join('<span>/</span>');
   const f=B[fid],pinned=!!findStub(fid);
   main.insertAdjacentHTML('beforeend',`<div class="hd"><span title="${L('time')}">${fmt(f.ct)} → ${fmt(f.ut)}</span><button id="pin" title="${pinned?L('unpin'):L('pin')}" style="${pinned?'color:var(--hl)':''}">${svg(IC.pin)}</button></div>`);
@@ -141,7 +182,7 @@ function render(){
   const ks=document.createElement('div');f.c.forEach(c=>ks.append(row(c,fid,'',[fid],0)));main.append(ks);
   main.insertAdjacentHTML('beforeend','<div class="meta"><button id="addk" title="'+L('addk')+'">'+svg(IC.plus)+'</button></div>');
   const chips=(sym,t,a)=>a.length?`<div class="meta"><span title="${t}">${sym}</span>　${a.map(i=>`<span class="chip" data-go="${i}" title="${esc(ctx(i))}">${esc(lab(i,120))}</span>`).join('')}</div>`:'';
-  main.insertAdjacentHTML('beforeend',chips('↑',L('par'),parents(fid).filter(p=>p!=='side'))+chips('↩',L('refs'),refsTo(fid).filter(r=>r!==fid&&!sideSet().has(r)))+'<div id="slack"></div>');
+  main.insertAdjacentHTML('beforeend',chips('↑',L('par'),parents(fid).filter(p=>p!=='side'))+propsHtml(fid)+chips('↩',L('refs'),refsTo(fid).filter(r=>r!==fid&&!sideSet().has(r)))+'<div id="slack"></div>');
   sd.innerHTML='<h4 title="'+L('side')+'">'+svg(IC.pin)+'</h4>';B.side.c.forEach(c=>sd.append(row(c,'side','',['side'],1)));
   sd.insertAdjacentHTML('beforeend','<div class="meta"><button id="adds" title="'+L('adds')+'">'+svg(IC.plus)+'</button></div>');
   slack()}
@@ -151,8 +192,10 @@ function row(id,p,g,path,s){
   const b=B[id],el=document.createElement('div'),l=document.createElement('div');l.className='line';
   const loop=path.includes(id),has=b.c.length>0,fold=s?!b.sx:!!b.f,m0=s&&/^\[\[([\w-]+)\|[^\]]*\]\]$/.exec(b.t.trim()),dg=m0&&B[m0[1]]?m0[1]:id;
   l.innerHTML=`<span class="fold" data-fold="${id}" data-fs="${s?1:''}">${has&&!loop?(fold?'▸':'▾'):''}</span><span class="dot${fold&&has?' fd':''}" data-go="${dg}" draggable="true">${loop?'↻':'•'}</span>`;
-  const t=document.createElement('div');t.className='txt';t.style.flex=1;Object.assign(t.dataset,{id,p,g,s:s?'1':''});t.innerHTML=rich(b.t);
-  l.append(t);l.insertAdjacentHTML('beforeend',`<span class="unl" data-unl="${id}" data-p="${p}" title="${esc(L('unl'))}">${svg('<path d="M4 4l8 8M12 4l-8 8"/>')}</span>`);el.append(l);
+  const tr=activeTraits(b),sd0=tr.find(a=>a.d.render==='state'),dn=!!sd0&&sd0.d.done.has(sd0.v);
+  if(sd0)l.insertAdjacentHTML('beforeend',`<span class="st${dn?' dn':''}" data-st="${id}" data-tr="${esc(sd0.d.name)}" title="${esc(vlab(sd0.v))}">${esc(icon(sd0.d,sd0.v))}</span>`);
+  const t=document.createElement('div');t.className='txt'+(dn?' done':'');t.style.flex=1;Object.assign(t.dataset,{id,p,g,s:s?'1':''});t.innerHTML=rich(b.t);
+  l.append(t);l.insertAdjacentHTML('beforeend',tr.filter(a=>a.d.render==='badge').map(a=>`<span class="bd"${a.v[0]==='='?'':` data-go="${a.v}"`} title="${esc(a.d.match+': '+vlab(a.v))}">${esc(a.d.label.replace(/\{name\}/g,a.d.name).replace(/\{key\}/g,a.d.match).replace(/\{value\}/g,vlab(a.v,20)))}</span>`).join(''));l.insertAdjacentHTML('beforeend',`<span class="unl" data-unl="${id}" data-p="${p}" title="${esc(L('unl'))}">${svg('<path d="M4 4l8 8M12 4l-8 8"/>')}</span>`);el.append(l);
   if(!loop&&!fold&&has&&path.length<9){const k=document.createElement('div');k.className='kids';b.c.forEach(c=>k.append(row(c,id,p,[...path,id],s)));el.append(k)}
   return el}
 
@@ -178,6 +221,7 @@ function keys(e,ta){
     if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();return n&&pick(pop.sel)}
     if(e.key==='Escape'){e.preventDefault();return closePop()}}
   const id=ta.dataset.id,p=ta.dataset.p,g=ta.dataset.g,s=ta.dataset.s,sib=p?B[p].c:null,i=sib?sib.indexOf(id):-1,fe=(a,b)=>focusEdit(a,b,s);
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();return taskKey(ta)}
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();snap();const n=mk('');
     if(p===''){B[id].c.unshift(n);B[id].f=0;fe(n,id)}else{sib.splice(i+1,0,n);fe(n,p)}}
   else if(e.key==='Tab'&&p){e.preventDefault();
@@ -248,6 +292,9 @@ document.addEventListener('drop',e=>{const x=tgt(e);clr();if(!x)return;e.prevent
 
 // clicks & keys
 document.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('#addp'))return addp();
+  const dp=t.closest('[data-delp]');if(dp){snap();B[hist[hi]].m.splice(+dp.dataset.delp,1);return render()}
+  const st=t.closest('[data-st]');if(st){const d=TR.find(x=>x.name===st.dataset.tr),sid=st.dataset.st;if(d){const cur=getm(sid,d.match);setProp(sid,d.match,d.done.has(cur)?d.states[0]:(d.states.find(s=>d.done.has(s))||d.states[d.states.length-1]))}return}
   if(t.dataset.fold){const fb=B[t.dataset.fold];t.dataset.fs?(fb.sx=fb.sx?0:1):(fb.f=fb.f?0:1);return render()}
   const ul=t.closest('[data-unl]');if(ul){snap();const up=ul.dataset.p;B[up].c=B[up].c.filter(v=>v!==ul.dataset.unl);if(ul.closest('#side'))sdel(ul.dataset.unl);toast(L('unlinked'),1);return render()}
   const h=t.closest('[data-hi]');if(h){hi=+h.dataset.hi;return render()}
@@ -256,6 +303,7 @@ document.addEventListener('click',e=>{const t=e.target;
   const ad=t.closest('#addk,#adds');if(ad){snap();const n=mk(''),p=ad.id==='adds'?'side':hist[hi];B[p].c.push(n);return focusEdit(n,p,ad.id==='adds')}
   if(!t.closest('#theme,#th'))$('#theme').style.display='none';
 });
+document.addEventListener('contextmenu',e=>{const st=e.target.closest('[data-st]');if(!st)return;e.preventDefault();const d=TR.find(x=>x.name===st.dataset.tr),sid=st.dataset.st;if(!d)return;const cur=getm(sid,d.match),i=d.states.indexOf(cur);setProp(sid,d.match,d.states[(i+1)%d.states.length])});
 document.addEventListener('mousedown',e=>{if(e.button)return;const x=e.target.closest('.txt');if(!x||e.target.closest('.ref,.ext'))return;e.preventDefault();
   let off=null;const r=document.caretRangeFromPoint&&document.caretRangeFromPoint(e.clientX,e.clientY);
   if(r&&x.contains(r.startContainer)){const pr=document.createRange();pr.selectNodeContents(x);pr.setEnd(r.startContainer,r.startOffset);off=pr.toString().length}
