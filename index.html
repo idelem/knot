@@ -19,7 +19,9 @@ body.noside #side{display:none}
 .txt,textarea.ed{font-family:"Noto Serif SC","Songti SC",Georgia,serif;white-space:pre-wrap;word-break:break-word;line-height:1.65}
 .txt:empty::before{content:"…";opacity:.25}
 .foc{font-size:26px;line-height:1.4;margin-bottom:8px}
-textarea.ed{display:block;width:100%;border:0;background:none;padding:0;margin:0;resize:none;overflow:hidden;font-size:inherit;outline:0;caret-color:var(--hl)}textarea[data-h="1"]{font-size:1.5em}textarea[data-h="2"]{font-size:1.25em}textarea[data-h="3"]{font-size:1.1em}
+textarea.ed{display:block;width:100%;border:0;background:none;padding:0;margin:0;resize:none;overflow:hidden;font-size:inherit;outline:0;caret-color:var(--hl)}
+textarea.ed.foc{font-size:26px;line-height:1.4;margin-bottom:8px;}
+textarea[data-h="1"]{font-size:1.5em}textarea[data-h="2"]{font-size:1.25em}textarea[data-h="3"]{font-size:1.1em}
 .line{display:flex;gap:2px;align-items:flex-start}
 .fold{flex:none;width:14px;text-align:center;color:var(--dim);font-size:11px;cursor:pointer;opacity:0;line-height:2.4}.line:hover .fold{opacity:1}
 .dot{flex:none;width:18px;text-align:center;color:var(--dim);cursor:pointer;user-select:none}.dot:hover{color:var(--hl)}.dot.fd{color:var(--hl)}
@@ -69,8 +71,8 @@ const B=db.b,now=()=>Date.now(),uid=()=>Math.random().toString(36).slice(2,8)+no
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
 const mk=(t='')=>{const id=uid();B[id]={t,c:[],ct:now(),ut:now()};return id};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const T={zh:{today:'今天',back:'后退',fwd:'前进',theme:'主题与语言',data:'数据',search:'搜索 (Ctrl+K 或 /)',pin:'钉到侧边栏',unpin:'取消钉住',addk:'添加子节点',adds:'添加到侧边栏',par:'父节点',refs:'被引用于',time:'创建 → 更新',side:'侧边栏',nopar:'无父节点',newb:'新建',sub:'选中的节点将作为子树挂到这里',undone:'已撤销',redone:'已重做',deleted:'已删除',unl:'从此处移除（节点保留，可搜索找回）',unlinked:'已解除链接',delp:'移除这个属性',lit:'纯文本',list:'列表',none:'还没有可列出的属性',other:'其他',addp:'添加属性',pkey:'属性名',pval:'值（搜索节点）',cyc:'已断开循环链接：',tkhelp:'左键点前面的图标：完成/恢复；右键：按 states 的顺序切换。编辑时按 Ctrl+Enter 把当前节点变成任务。改本节点的属性即可自定义状态、完成状态和图标；任何带 trait:: 的节点都是一个定义。',undo:'撤销',json:'JSON 数据：复制备份，或粘贴后载入（会覆盖当前数据）。',load:'载入',close:'关闭',bad:'格式不对：需要 {"b":{...}} 形式的 JSON',bg:'背景',fg:'文字',hl:'高亮',pre:{浅:'浅',深:'深',琥珀:'琥珀'}},
- en:{today:'Today',back:'Back',fwd:'Forward',theme:'Theme & language',data:'Data',search:'Search (Ctrl+K or /)',pin:'Pin to sidebar',unpin:'Unpin',addk:'Add child',adds:'Add to sidebar',par:'Parents',refs:'Referenced by',time:'Created → Updated',side:'Sidebar',nopar:'no parent',newb:'New',sub:'The chosen node will be attached here as a subtree',undone:'Undone',redone:'Redone',deleted:'Deleted',unl:'Detach from here (node is kept; find it via search)',unlinked:'Detached',delp:'Remove this property',lit:'Plain text',list:'Lists',none:'No properties to list yet',other:'Other',addp:'Add property',pkey:'key',pval:'value (search nodes)',cyc:'Cycle links removed: ',tkhelp:'Left-click the icon: complete / restore. Right-click: cycle through states in order. Press Ctrl+Enter while editing to turn a node into a task. Edit the properties of this node to customize states, done states and icons; any node with trait:: is a definition.',undo:'Undo',json:'JSON data: copy to back up, or paste and load (replaces current data).',load:'Load',close:'Close',bad:'Invalid format: expected JSON like {"b":{...}}',bg:'Background',fg:'Text',hl:'Highlight',pre:{浅:'Light',深:'Dark',琥珀:'Amber'}}};
+const T={zh:{today:'今天',back:'后退',fwd:'前进',theme:'主题与语言',data:'数据',search:'搜索 (Ctrl+K 或 /)',pin:'钉到侧边栏',unpin:'取消钉住',addk:'添加子节点',adds:'添加到侧边栏',par:'父节点',refs:'被引用于',time:'创建 → 更新',side:'侧边栏',nopar:'无父节点',newb:'新建',sub:'选中的节点将作为子树挂到这里',undone:'已撤销',redone:'已重做',deleted:'已删除',unl:'从此处移除（节点保留，可搜索找回）',unlinked:'已解除链接',delp:'移除这个属性',lit:'纯文本',list:'列表',dup:'已有相同网址的节点：',sameurl:'同一网址',fromtext:'来自文字（不可在这里删除）',none:'还没有可列出的属性',other:'其他',addp:'添加属性',pkey:'属性名',pval:'值（搜索节点）',cyc:'已断开循环链接：',tkhelp:'左键点前面的图标：完成/恢复；右键：按 states 的顺序切换。编辑时按 Ctrl+Enter 把当前节点变成任务。改本节点的属性即可自定义状态、完成状态和图标；任何带 trait:: 的节点都是一个定义。',undo:'撤销',json:'JSON 数据：复制备份，或粘贴后载入（会覆盖当前数据）。',load:'载入',close:'关闭',bad:'格式不对：需要 {"b":{...}} 形式的 JSON',bg:'背景',fg:'文字',hl:'高亮',pre:{浅:'浅',深:'深',琥珀:'琥珀'}},
+ en:{today:'Today',back:'Back',fwd:'Forward',theme:'Theme & language',data:'Data',search:'Search (Ctrl+K or /)',pin:'Pin to sidebar',unpin:'Unpin',addk:'Add child',adds:'Add to sidebar',par:'Parents',refs:'Referenced by',time:'Created → Updated',side:'Sidebar',nopar:'no parent',newb:'New',sub:'The chosen node will be attached here as a subtree',undone:'Undone',redone:'Redone',deleted:'Deleted',unl:'Detach from here (node is kept; find it via search)',unlinked:'Detached',delp:'Remove this property',lit:'Plain text',list:'Lists',dup:'Same URL already in: ',sameurl:'Same URL',fromtext:'From the node text (cannot be removed here)',none:'No properties to list yet',other:'Other',addp:'Add property',pkey:'key',pval:'value (search nodes)',cyc:'Cycle links removed: ',tkhelp:'Left-click the icon: complete / restore. Right-click: cycle through states in order. Press Ctrl+Enter while editing to turn a node into a task. Edit the properties of this node to customize states, done states and icons; any node with trait:: is a definition.',undo:'Undo',json:'JSON data: copy to back up, or paste and load (replaces current data).',load:'Load',close:'Close',bad:'Invalid format: expected JSON like {"b":{...}}',bg:'Background',fg:'Text',hl:'Highlight',pre:{浅:'Light',深:'Dark',琥珀:'Amber'}}};
 let LANG=db.lang||(/^zh/.test(navigator.language)?'zh':'en');
 const L=k=>T[LANG][k],svg=p=>`<svg viewBox="0 0 16 16">${p}</svg>`;
 const IC={back:'<path d="M10 3L5 8l5 5"/>',fwd:'<path d="M6 3l5 5-5 5"/>',today:'<circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/>',th:'<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/>',data:'<ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4"/>',pin:'<path d="M9.5 2.5l4 4-2 1-2 2 .5 3-1 1-2.5-2.5L3 14.5l-.5-.5 3.5-3.5L3.5 8l1-1 3 .5 2-2z"/>',plus:'<path d="M8 3v10M3 8h10"/>',lst:'<path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/>'};
@@ -98,15 +100,18 @@ const list=v=>(v||'').split(/[,，]\s*/).map(s=>s.trim()).filter(Boolean);
 const refIds=v=>[...(v||'').matchAll(/\[\[([\w-]+)\|/g)].map(m=>m[1]);
 let TR=[];
 function loadTraits(){TR=[];for(const k in B){if(!B[k].t.includes('trait::'))continue;const P=props(B[k].t);if(!P.trait)continue;const st=refIds(P.states),rd=P.render||(st.length?'state':'badge');if(rd==='state'&&!st.length)continue;TR.push({name:P.trait,id:k,match:P.match||P.trait,render:rd,states:st,done:new Set(refIds(P.done)),icons:list(P.icons),label:P.label||'{name}'})}}
-const activeTraits=b=>TR.filter(d=>(b.m||[]).some(x=>x[0]===d.match)).map(d=>({d,v:b.m.find(x=>x[0]===d.match)[1]}));
-const vlab=(v,n=60)=>v&&v[0]==='='?v.slice(1,n+1):lab(v,n);
-const getm=(id,key)=>{const x=(B[id].m||[]).find(a=>a[0]===key);return x&&x[1]};
+const urlOf=t=>{t=(t||'').trim();const m=/^\[[^\]]*\]\((https?:\/\/[^)\s]+)\)$/.exec(t)||/^(https?:\/\/\S+)$/.exec(t);return m?m[1]:null};
+function normUrl(u){try{const x=new URL(u),q=[...x.searchParams].filter(([k])=>!/^(utm_|fbclid|gclid|spm|ref$)/i.test(k)).sort((a,b)=>a[0]<b[0]?-1:1).map(([k,v])=>k+'='+v).join('&');return x.hostname.replace(/^www\./,'').toLowerCase()+x.pathname.replace(/\/+$/,'')+(q?'?'+q:'')}catch(e){return u}}
+const effm=b=>{const m=b.m||[],u=urlOf(b.t);return u&&!m.some(x=>x[0]==='url')?[...m,['url','@'+u]]:m};
+const activeTraits=b=>TR.filter(d=>effm(b).some(x=>x[0]===d.match)).map(d=>({d,v:effm(b).find(x=>x[0]===d.match)[1]}));
+const vlab=(v,n=60)=>v&&(v[0]==='='||v[0]==='@')?v.slice(1,n+1):lab(v,n);
+const getm=(id,key)=>{const x=effm(B[id]).find(a=>a[0]===key);return x&&x[1]};
 function pathsUp(id,lim=3){const out=[];const w=(n,tail,seen)=>{if(out.length>=lim)return;const ps=parents(n).filter(p=>p!=='side'&&!seen.has(p));if(!ps.length||tail.length>=8){out.push(tail);return}for(const p of ps){if(out.length>=lim)return;w(p,[p,...tail],new Set([...seen,p]))}};w(id,[],new Set([id]));return out}
 function ctxHtml(id){return pathsUp(id).filter(p=>p.length).map(p=>'<div class="bp">'+p.map(a=>`<a data-go="${a}">${esc(lab(a,20))}</a>`).join(' \u203a ')+'</div>').join('')}
 function refsHtml(id){const rs=refsTo(id).filter(r=>r!==id&&!sideSet().has(r));if(!rs.length)return '';
   return '<div class="meta"><span title="'+esc(L('refs'))+'">\u21a9</span>'+rs.map(r=>{const t=B[r].t,ln=t.split('\n').find(l=>l.includes('[['+id+'|'))||t.split('\n')[0];
     return '<div class="bl">'+ctxHtml(r)+`<div class="bt" data-go="${r}">${inl(ln.replace(/^(#{1,3}|>|[-*+]|\d+\.) /,''))||esc(lab(r))}</div></div>`}).join('')+'</div>'}
-function listKeys(){const m=new Map();TR.forEach(d=>m.set(d.match,d.name));for(const k in B)(B[k].m||[]).forEach(([key])=>{if(!m.has(key))m.set(key,key)});return [...m].map(([key,name])=>({key,name}))}
+function listKeys(){const m=new Map();TR.forEach(d=>m.set(d.match,d.name));for(const k in B)effm(B[k]).forEach(([key])=>{if(!m.has(key))m.set(key,key)});return [...m].map(([key,name])=>({key,name}))}
 function listView(){const ks=listKeys();if(!ks.some(x=>x.key===view.key))view.key=ks[0]&&ks[0].key;
   let h='<div class="tabs">'+(ks.map(x=>`<a class="tab${x.key===view.key?' on':''}" data-lk="${esc(x.key)}">${esc(x.name)}</a>`).join('')||esc(L('none')))+'</div>';const key=view.key;
   if(key){const d=TR.find(x=>x.match===key&&x.render==='state'),it=Object.keys(B).filter(k=>k!=='side'&&getm(k,key)!==undefined).sort((a,b)=>(B[b].ut||B[b].ct||0)-(B[a].ut||B[a].ct||0));
@@ -116,7 +121,11 @@ function listView(){const ks=listKeys();if(!ks.some(x=>x.key===view.key))view.ke
       const rest=it.filter(i=>!seen.has(i));if(rest.length)h+=`<div class="gh"><span>${esc(L('other'))}</span><span>${rest.length}</span></div>`+rest.map(item).join('')}
     else h+=it.map(item).join('')}
   main.replaceChildren();main.insertAdjacentHTML('beforeend',h)}
-function propsHtml(id){const m=B[id].m||[];return '<div class="meta" id="props">'+m.map(([k,v],i)=>{const d=TR.find(x=>x.match===k&&x.render==='state');return `<div class="pl"><span class="pkey">${esc(k)}</span>${v[0]==='='?`<span>${esc(vlab(v))}</span>`:`<a class="ref" data-go="${v}">${d?iconH(d,v)+' ':''}${esc(lab(v,60))}</a>`}<span class="xp" data-delp="${i}" title="${esc(L('delp'))}">\u00d7</span></div>`}).join('')+`<div id="addprow"><button id="addp" title="${esc(L('addp'))}">${svg(IC.plus)}</button></div></div>`}
+function sameHtml(id){const us=effm(B[id]).filter(x=>x[0]==='url'&&x[1][0]==='@').map(x=>normUrl(x[1].slice(1)));if(!us.length)return '';
+  const os=Object.keys(B).filter(k=>k!==id&&k!=='side'&&effm(B[k]).some(x=>x[0]==='url'&&x[1][0]==='@'&&us.includes(normUrl(x[1].slice(1)))));if(!os.length)return '';
+  return '<div class="meta"><span title="'+esc(L('sameurl'))+'">=</span>'+os.map(r=>'<div class="bl">'+ctxHtml(r)+`<div class="bt" data-go="${r}">${esc(lab(r,100))}</div></div>`).join('')+'</div>'}
+function dupWarn(id){const u=urlOf(B[id].t);if(!u)return;const n=normUrl(u),o=Object.keys(B).find(k=>k!==id&&k!=='side'&&effm(B[k]).some(x=>x[0]==='url'&&x[1][0]==='@'&&normUrl(x[1].slice(1))===n));if(o)toast(L('dup')+lab(o,24))}
+function propsHtml(id){const m=effm(B[id]),ns=(B[id].m||[]).length;return '<div class="meta" id="props">'+m.map(([k,v],i)=>{const d=TR.find(x=>x.match===k&&x.render==='state');return `<div class="pl"><span class="pkey">${esc(k)}</span>${v[0]==='='?`<span>${esc(vlab(v))}</span>`:v[0]==='@'?`<a class="ext" href="${esc(v.slice(1))}" target="_blank" rel="noopener">${esc(v.slice(1,70))}</a>`:`<a class="ref" data-go="${v}">${d?iconH(d,v)+' ':''}${esc(lab(v,60))}</a>`}${i<ns?`<span class="xp" data-delp="${i}" title="${esc(L('delp'))}">\u00d7</span>`:`<span class="xp" style="opacity:.6;cursor:default" title="${esc(L('fromtext'))}">\u2022</span>`}</div>`}).join('')+`<div id="addprow"><button id="addp" title="${esc(L('addp'))}">${svg(IC.plus)}</button></div></div>`}
 function addp(){const r=$('#addprow');
   r.innerHTML=`<input id="pk" list="kl" placeholder="${esc(L('pkey'))}"><datalist id="kl">${[...new Set(TR.map(d=>d.match))].map(k=>`<option value="${esc(k)}">`).join('')}</datalist> <input id="pv" placeholder="${esc(L('pval'))}">`;
   const pk=$('#pk'),pv=$('#pv'),vp=$('#vp');let items=[],sel=0;pk.focus();
@@ -125,7 +134,7 @@ function addp(){const r=$('#addprow');
     vp.innerHTML=items.map((id,i)=>`<div class="it ${i===sel?'on':''}" data-vp="${i}">${itemHtml(id)}</div>`).join('')+(q.trim()?`<div class="it ${sel===items.length?'on':''}" data-vp="${items.length}"><b>\uff0b ${L('newb')} \u201c${esc(q)}\u201d</b></div>`:'')+(q.trim()?`<div class="it ${sel===items.length+1?'on':''}" data-vp="${items.length+1}"><b>\uff1d ${L('lit')} \u201c${esc(q)}\u201d</b></div>`:'');
     const b=pv.getBoundingClientRect();vp.style.left=b.left+'px';vp.style.top=(b.bottom+304>innerHeight?Math.max(0,b.top-304):b.bottom+4)+'px';vp.hidden=false};
   const fin=i=>{const k=pk.value.trim();if(!k)return pk.focus();snap();let v=items[i];
-    if(v==null){const q=pv.value.trim();if(!q)return;if(i===items.length+1)v='='+q;else if(/^\d{4}-\d{2}-\d{2}$/.test(q)){v='d'+q;if(!B[v])B[v]={t:q,c:[],ct:now(),ut:now()}}else v=mk(q)}
+    if(v==null){const q=pv.value.trim();if(!q)return;if(i===items.length+1)v='='+q;else if(/^https?:\/\//i.test(q))v='@'+q;else if(/^\d{4}-\d{2}-\d{2}$/.test(q)){v='d'+q;if(!B[v])B[v]={t:q,c:[],ct:now(),ut:now()}}else v=mk(q)}
     const f=hist[hi],m=B[f].m=B[f].m||[],isSt=TR.some(x=>x.match===k&&x.render==='state'),e=isSt&&m.find(a=>a[0]===k);e?e[1]=v:m.push([k,v]);B[f].ut=now();vp.hidden=true;render()};
   vp.onmousedown=e=>{e.preventDefault();const t=e.target.closest('[data-vp]');if(t)fin(+t.dataset.vp)};
   pk.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pv.focus()}else if(e.key==='Escape')render()};
@@ -149,7 +158,7 @@ function inl(t){
    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/~~(.+?)~~/g,'<s>$1</s>')
    .replace(/\u0001(\d+)\u0001/g,(m,i)=>'<code>'+code[i]+'</code>');
   return s}
-function rich(t){if(!t)return '';let code=false;
+function rich(t){if(!t)return '';const bu=/^https?:\/\/\S+$/.test(t.trim())?t.trim():null;if(bu)return `<div class="ln"><a class="ext" href="${esc(bu)}" target="_blank" rel="noopener">${esc(bu)}</a></div>`;let code=false;
   return t.split('\n').map((ln,ix)=>{
     if(/^```/.test(ln)){code=!code;return `<div class="cf">${esc(ln)||'<br>'}</div>`}
     if(code)return `<div class="cl">${esc(ln)||'<br>'}</div>`;
@@ -201,7 +210,7 @@ function render(){
   const ks=document.createElement('div');f.c.forEach(c=>ks.append(row(c,fid,'',[fid],0)));main.append(ks);
   main.insertAdjacentHTML('beforeend','<div class="meta"><button id="addk" title="'+L('addk')+'">'+svg(IC.plus)+'</button></div>');
   const chips=(sym,t,a)=>a.length?`<div class="meta"><span title="${t}">${sym}</span>　${a.map(i=>`<span class="chip" data-go="${i}" title="${esc(ctx(i))}">${esc(lab(i,120))}</span>`).join('')}</div>`:'';
-  main.insertAdjacentHTML('beforeend',chips('↑',L('par'),parents(fid).filter(p=>p!=='side'))+propsHtml(fid)+refsHtml(fid)+'<div id="slack"></div>');
+  main.insertAdjacentHTML('beforeend',chips('↑',L('par'),parents(fid).filter(p=>p!=='side'))+propsHtml(fid)+sameHtml(fid)+refsHtml(fid)+'<div id="slack"></div>');
   sd.innerHTML='<h4 title="'+L('side')+'">'+svg(IC.pin)+'</h4>';B.side.c.forEach(c=>sd.append(row(c,'side','',['side'],1)));
   sd.insertAdjacentHTML('beforeend','<div class="meta"><button id="adds" title="'+L('adds')+'">'+svg(IC.plus)+'</button></div>');
   if(view.list)listView();slack();if(window.lucide)lucide.createIcons()}
@@ -213,7 +222,7 @@ function row(id,p,g,path,s){
   const tr=activeTraits(b),sd0=tr.find(a=>a.d.render==='state'),dn=!!sd0&&sd0.d.done.has(sd0.v);
   if(sd0)l.insertAdjacentHTML('beforeend',`<span class="st${dn?' dn':''}" data-st="${id}" data-tr="${esc(sd0.d.name)}" title="${esc(vlab(sd0.v))}">${iconH(sd0.d,sd0.v)}</span>`);
   const t=document.createElement('div');t.className='txt'+(dn?' done':'');t.style.flex=1;Object.assign(t.dataset,{id,p,g,s:s?'1':''});t.innerHTML=rich(b.t);
-  l.append(t);l.insertAdjacentHTML('beforeend',tr.filter(a=>a.d.render==='badge').map(a=>`<span class="bd"${a.v[0]==='='?'':` data-go="${a.v}"`} title="${esc(a.d.match+': '+vlab(a.v))}">${esc(a.d.label.replace(/\{name\}/g,a.d.name).replace(/\{key\}/g,a.d.match).replace(/\{value\}/g,vlab(a.v,20)))}</span>`).join(''));l.insertAdjacentHTML('beforeend',`<span class="unl" data-unl="${id}" data-p="${p}" title="${esc(L('unl'))}">${svg('<path d="M4 4l8 8M12 4l-8 8"/>')}</span>`);el.append(l);
+  l.append(t);l.insertAdjacentHTML('beforeend',tr.filter(a=>a.d.render==='badge').map(a=>`<span class="bd"${/^[=@]/.test(a.v)?'':` data-go="${a.v}"`} title="${esc(a.d.match+': '+vlab(a.v))}">${esc(a.d.label.replace(/\{name\}/g,a.d.name).replace(/\{key\}/g,a.d.match).replace(/\{value\}/g,vlab(a.v,20)))}</span>`).join(''));l.insertAdjacentHTML('beforeend',`<span class="unl" data-unl="${id}" data-p="${p}" title="${esc(L('unl'))}">${svg('<path d="M4 4l8 8M12 4l-8 8"/>')}</span>`);el.append(l);
   if(!loop&&!fold&&has&&path.length<9){const k=document.createElement('div');k.className='kids';b.c.forEach(c=>k.append(row(c,id,p,[...path,id],s)));el.append(k)}
   return el}
 
@@ -226,7 +235,7 @@ function startEdit(d,quiet,off){
   const id=d.dataset.id,ta=document.createElement('textarea');
   ta.value=B[id].t;ta.className='ed '+(d.dataset.p===''?'foc':'');Object.assign(ta.dataset,d.dataset);ta.rows=1;ta.style.flex=1;
   d.replaceWith(ta);fit(ta);ta.focus();const o=off==null?ta.value.length:off;ta.setSelectionRange(o,o);center(ta);
-  ta.onblur=()=>setTimeout(()=>{if(pop||!ta.isConnected)return;const a=document.activeElement;if(!a||(a.tagName!=='TEXTAREA'&&a.tagName!=='INPUT'))return render();unedit(ta)},0);
+  ta.onblur=()=>setTimeout(()=>{if(pop||!ta.isConnected)return;dupWarn(id);const a=document.activeElement;if(!a||(a.tagName!=='TEXTAREA'&&a.tagName!=='INPUT'))return render();unedit(ta)},0);
   ta.oninput=()=>{typed=true;B[id].t=ta.value;B[id].ut=now();fit(ta);save();slack();center(ta);
     const v=ta.value.slice(0,ta.selectionStart);let m=/\[\[([^\[\]|]*)$/.exec(v),mode='ref';if(!m&&!ta.dataset.s){m=/\(\(([^()]*)$/.exec(v);mode='sub'}
     m?openPop(ta,m[1],ta.selectionStart-m[0].length,mode):closePop()};
@@ -256,8 +265,8 @@ function keys(e,ta){
 
 // popup: [[ ref  /  (( attach subtree
 let pop=null;
-const search=(q,n=8,skip)=>{q=q.toLowerCase().trim();const sb=sideSet(),ks=Object.keys(B).filter(k=>k!=='side'&&k!==skip&&!sb.has(k));
-  const m=q?ks.filter(k=>B[k].t.toLowerCase().includes(q)):ks.slice(-n).reverse();
+const search=(q,n=8,skip)=>{const qo=q.trim();q=q.toLowerCase().trim();const sb=sideSet(),ks=Object.keys(B).filter(k=>k!=='side'&&k!==skip&&!sb.has(k));
+  const nu=/^https?:\/\//i.test(qo)?normUrl(qo):null;const m=q?ks.filter(k=>B[k].t.toLowerCase().includes(q)||(nu&&effm(B[k]).some(x=>x[0]==='url'&&x[1][0]==='@'&&normUrl(x[1].slice(1))===nu))):ks.slice(-n).reverse();
   return m.sort((a,b)=>(B[b].t.toLowerCase().startsWith(q)?1:0)-(B[a].t.toLowerCase().startsWith(q)?1:0)).slice(0,n)};
 const itemHtml=id=>`<b>${esc(lab(id))}</b><small>↑ ${esc(ctx(id))||L('nopar')}${B[id].c.length?' ↓ '+esc(B[id].c.slice(0,2).map(c=>lab(c,14)).join(' · ')):''}</small>`;
 function openPop(ta,q,start,mode){pop={ta,q,start,mode,items:search(q,7,ta.dataset.id),sel:0};drawPop()}
