@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>knot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap">
 <meta name="claude:search" content="knot 是单文件的块状图笔记：去掉页面的 Roam，所有内容都是 block，block 可有多个父节点。打开后焦点树居中漂浮、像打字机一样滚动，底部搜索框，[[ ]] 引用与 (( )) 挂载子树，支持撤销、折叠、拖拽、markdown，以及自定义背景、文字、高亮三色主题。无边框无阴影的极简风格。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -19,9 +20,7 @@ body.noside #side{display:none}
 .txt,textarea.ed{font-family:"Noto Serif SC","Songti SC",Georgia,serif;white-space:pre-wrap;word-break:break-word;line-height:1.65}
 .txt:empty::before{content:"…";opacity:.25}
 .foc{font-size:26px;line-height:1.4;margin-bottom:8px}
-textarea.ed{display:block;width:100%;border:0;background:none;padding:0;margin:0;resize:none;overflow:hidden;font-size:inherit;outline:0;caret-color:var(--hl)}
-textarea.ed.foc{font-size:26px;line-height:1.4;margin-bottom:8px;}
-textarea[data-h="1"]{font-size:1.5em}textarea[data-h="2"]{font-size:1.25em}textarea[data-h="3"]{font-size:1.1em}
+textarea.ed{display:block;width:100%;border:0;background:none;padding:0;margin:0;resize:none;overflow:hidden;font-size:inherit;outline:0;caret-color:var(--hl)}textarea[data-h="1"]{font-size:1.5em;line-height:1.8}textarea[data-h="2"]{font-size:1.25em;line-height:1.75}textarea[data-h="3"]{font-size:1.1em;line-height:1.7}
 .line{display:flex;gap:2px;align-items:flex-start}
 .fold{flex:none;width:14px;text-align:center;color:var(--dim);font-size:11px;cursor:pointer;opacity:0;line-height:2.4}.line:hover .fold{opacity:1}
 .dot{flex:none;width:18px;text-align:center;color:var(--dim);cursor:pointer;user-select:none}.dot:hover{color:var(--hl)}.dot.fd{color:var(--hl)}
@@ -33,7 +32,8 @@ textarea[data-h="1"]{font-size:1.5em}textarea[data-h="2"]{font-size:1.25em}texta
 .ref{color:var(--hl);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .ext{color:var(--hl);text-decoration:overline}
 .txt code{background:var(--faint);padding:0 4px;font-size:.9em}
-.h1{font-size:1.5em}.h2{font-size:1.25em}.h3{font-size:1.1em;color:var(--dim)}.q{color:var(--dim);border-left:2px solid var(--dim);padding-left:10px}.mk,.hr{color:var(--dim)}.cl,.cf{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--faint)}.cf{color:var(--dim)}
+.h1{font-size:1.5em;line-height:1.8}.h2{font-size:1.25em;line-height:1.75}.h3{font-size:1.1em;color:var(--dim);line-height:1.7}
+mark{background:color-mix(in srgb,var(--hl) 30%,transparent);color:inherit;padding:0 2px}.txt b,.lt b{font-weight:600}textarea.ed.foc{font-size:26px;line-height:1.4;margin-bottom:8px}.q{color:var(--dim);border-left:2px solid var(--dim);padding-left:10px}.mk,.hr{color:var(--dim)}.cl,.cf{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--faint)}.cf{color:var(--dim)}
 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;display:block}.meta button{padding:2px 0}#side h4 svg{width:14px;height:14px}
 .meta{margin-top:22px;font-size:13px;color:var(--dim)}
 .chip{display:inline-block;margin-right:12px;cursor:pointer}.chip:hover{color:var(--hl)}
@@ -155,7 +155,7 @@ function inl(t){
   let s=esc(t).replace(/`([^`]+)`/g,(m,c)=>'\u0001'+(code.push(c)-1)+'\u0001');
   s=s.replace(/\[\[([\w-]+)\|([^\]]*)\]\]/g,(m,i,l)=>`<a class="ref" data-go="${i}">${B[i]?esc(lab(i,30)):esc(l)+' ⌀'}</a>`)
    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a class="ext" href="$2" target="_blank" rel="noopener">$1</a>')
-   .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/~~(.+?)~~/g,'<s>$1</s>')
+   .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/~~(.+?)~~/g,'<s>$1</s>').replace(/==(.+?)==/g,'<mark>$1</mark>')
    .replace(/\u0001(\d+)\u0001/g,(m,i)=>'<code>'+code[i]+'</code>');
   return s}
 function rich(t){if(!t)return '';const bu=/^https?:\/\/\S+$/.test(t.trim())?t.trim():null;if(bu)return `<div class="ln"><a class="ext" href="${esc(bu)}" target="_blank" rel="noopener">${esc(bu)}</a></div>`;let code=false;
@@ -249,6 +249,7 @@ function keys(e,ta){
     if(e.key==='Escape'){e.preventDefault();return closePop()}}
   const id=ta.dataset.id,p=ta.dataset.p,g=ta.dataset.g,s=ta.dataset.s,sib=p?B[p].c:null,i=sib?sib.indexOf(id):-1,fe=(a,b)=>focusEdit(a,b,s);
   if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();return taskKey(ta)}
+  if(e.key==='Enter'&&!e.shiftKey&&p&&g&&!ta.value&&!B[id].c.length){e.preventDefault();snap();sib.splice(i,1);const gi=B[g].c.indexOf(p);B[g].c.splice(gi+1,0,id);return fe(id,g)}
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();snap();const n=mk('');
     if(p===''){B[id].c.unshift(n);B[id].f=0;fe(n,id)}else{sib.splice(i+1,0,n);fe(n,p)}}
   else if(e.key==='Tab'&&p){e.preventDefault();
@@ -288,17 +289,19 @@ function pick(i){const {ta,start,q,items,mode}=pop,id=ta.dataset.id,p=ta.dataset
 $('#pop').addEventListener('mousedown',e=>{e.preventDefault();const t=e.target.closest('[data-pick]');if(t&&pop)pick(+t.dataset.pick)});
 
 // search bar
-const qb=$('#q'),res=$('#res');let rs=[];
-qb.oninput=()=>{const v=qb.value;if(!v.trim()){res.hidden=true;return}rs=search(v,8);
+const qb=$('#q'),res=$('#res');let rs=[],qsel=0;
+const drawRes=()=>{const v=qb.value;res.innerHTML=rs.map((id,i)=>`<div class="it${i===qsel?' on':''}" data-open="${id}">${itemHtml(id)}</div>`).join('')+`<div class="it${qsel===rs.length?' on':''}" data-new><b>＋ ${L('newb')} “${esc(v)}”</b></div>`;res.hidden=false;const on=res.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'})};
+qb.oninput=()=>{const v=qb.value;if(!v.trim()){res.hidden=true;return}rs=search(v,8);qsel=0;drawRes();return;
   res.innerHTML=rs.map(id=>`<div class="it" data-open="${id}">${itemHtml(id)}</div>`).join('')+`<div class="it" data-new><b>＋ ${L('newb')} “${esc(v)}”</b></div>`;res.hidden=false};
 qb.onblur=()=>setTimeout(()=>res.hidden=true,150);
 const done=()=>{qb.value='';res.hidden=true;qb.blur()};
 const newNode=v=>{snap();const n=mk(v);done();go(n)};
 qb.onkeydown=e=>{if(e.key==='Escape')done();
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!qb.value.trim())return;e.preventDefault();const n=rs.length+1;qsel=(qsel+(e.key==='ArrowDown'?1:n-1))%n;drawRes()}
   else if(e.key==='Enter'){e.preventDefault();const v=qb.value.trim();if(!v)return;
-    if(e.ctrlKey||e.metaKey||!rs.length)newNode(v);
-    else if(e.shiftKey){const f=hist[hi];if(canChild(f,rs[0])){snap();B[f].c.push(rs[0])}done();render()}
-    else{const t=rs[0];done();go(t)}}};
+    if(e.ctrlKey||e.metaKey||!rs.length||qsel>=rs.length)newNode(v);
+    else if(e.shiftKey){const f=hist[hi];if(canChild(f,rs[qsel])){snap();B[f].c.push(rs[qsel])}done();render()}
+    else{const t=rs[qsel];done();go(t)}}};
 res.addEventListener('mousedown',e=>{e.preventDefault();const t=e.target.closest('.it');if(!t)return;
   if(t.dataset.open){const id=t.dataset.open;done();go(id)}else newNode(qb.value.trim())});
 
