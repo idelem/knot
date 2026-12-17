@@ -26,7 +26,7 @@ textarea.ed{display:block;width:100%;border:0;background:none;padding:0;margin:0
 .dot{flex:none;width:18px;text-align:center;color:var(--dim);cursor:pointer;user-select:none}.dot:hover{color:var(--hl)}.dot.fd{color:var(--hl)}
 .kids{margin-left:20px}.unl{flex:none;width:20px;opacity:0;color:var(--dim);cursor:pointer}.line:hover .unl{opacity:1}.unl:hover{color:var(--hl)}.unl svg{width:13px;height:13px;margin:6px auto 0}#side .fold{opacity:.7}
 .st{flex:none;width:22px;text-align:center;cursor:pointer;user-select:none;color:var(--dim)}.st:hover{color:var(--hl)}.st.dn{color:var(--hl)}.st svg{margin:4px auto 0}.ref svg{display:inline-block;vertical-align:-3px}.txt.done .ln:first-child{color:var(--dim);text-decoration:line-through}.pr{color:var(--dim)}.pk{opacity:.7}.bd{flex:none;margin-left:8px;color:var(--dim);font-size:12px;align-self:center;cursor:pointer}.bd:hover{color:var(--hl)}
-.pl{display:flex;gap:12px;align-items:baseline}.pkey{color:var(--dim);min-width:4.5em}.xp{opacity:0;cursor:pointer;color:var(--dim)}.pl:hover .xp{opacity:1}.xp:hover{color:var(--hl)}
+.pl{display:flex;gap:12px;align-items:baseline}.pkey{color:var(--dim);min-width:4.5em}.xp{opacity:0;cursor:pointer;color:var(--dim)}.pl:hover .xp{opacity:1}.xp:hover{color:var(--hl)}.xp svg{display:inline-block;width:13px;height:13px;vertical-align:-2px}
 .bl{margin:10px 0}.bp{font-size:11px;color:var(--dim);line-height:1.4}.bp a{cursor:pointer}.bp a:hover{color:var(--hl)}.bt{cursor:pointer;color:var(--fg);font-size:15px}.bt:hover{color:var(--hl)}.bt .ref{pointer-events:none}
 .tabs{display:flex;gap:18px;margin-bottom:14px;font-size:14px}.tab{cursor:pointer;color:var(--dim)}.tab.on,.tab:hover{color:var(--hl)}.gh{margin:22px 0 6px;color:var(--dim);font-size:13px;display:flex;gap:8px;align-items:center}.gh svg{width:14px;height:14px}.li{margin:8px 0}.li .line{align-items:flex-start}.lt{flex:1;cursor:pointer;font-family:"Noto Serif SC","Songti SC",Georgia,serif;line-height:1.65}.lt:hover{color:var(--hl)}.li.done .lt{color:var(--dim);text-decoration:line-through}#addprow input{background:var(--faint);border:0;padding:2px 8px;outline:0;width:140px;font-size:13px}
 .ref{color:var(--hl);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -71,11 +71,11 @@ const B=db.b,now=()=>Date.now(),uid=()=>Math.random().toString(36).slice(2,8)+no
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
 const mk=(t='')=>{const id=uid();B[id]={t,c:[],ct:now(),ut:now()};return id};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const T={zh:{today:'今天',back:'后退',fwd:'前进',theme:'主题与语言',data:'数据',search:'搜索 (Ctrl+K 或 /)',pin:'钉到侧边栏',unpin:'取消钉住',addk:'添加子节点',adds:'添加到侧边栏',par:'父节点',refs:'被引用于',time:'创建 → 更新',side:'侧边栏',nopar:'无父节点',newb:'新建',sub:'选中的节点将作为子树挂到这里',undone:'已撤销',redone:'已重做',deleted:'已删除',unl:'从此处移除（节点保留，可搜索找回）',unlinked:'已解除链接',delp:'移除这个属性',lit:'纯文本',list:'列表',dup:'已有相同网址的节点：',sameurl:'同一网址',fromtext:'来自文字（不可在这里删除）',none:'还没有可列出的属性',other:'其他',addp:'添加属性',pkey:'属性名',pval:'值（搜索节点）',cyc:'已断开循环链接：',tkhelp:'左键点前面的图标：完成/恢复；右键：按 states 的顺序切换。编辑时按 Ctrl+Enter 把当前节点变成任务。改本节点的属性即可自定义状态、完成状态和图标；任何带 trait:: 的节点都是一个定义。',undo:'撤销',json:'JSON 数据：复制备份，或粘贴后载入（会覆盖当前数据）。',load:'载入',close:'关闭',bad:'格式不对：需要 {"b":{...}} 形式的 JSON',bg:'背景',fg:'文字',hl:'高亮',pre:{浅:'浅',深:'深',琥珀:'琥珀'}},
- en:{today:'Today',back:'Back',fwd:'Forward',theme:'Theme & language',data:'Data',search:'Search (Ctrl+K or /)',pin:'Pin to sidebar',unpin:'Unpin',addk:'Add child',adds:'Add to sidebar',par:'Parents',refs:'Referenced by',time:'Created → Updated',side:'Sidebar',nopar:'no parent',newb:'New',sub:'The chosen node will be attached here as a subtree',undone:'Undone',redone:'Redone',deleted:'Deleted',unl:'Detach from here (node is kept; find it via search)',unlinked:'Detached',delp:'Remove this property',lit:'Plain text',list:'Lists',dup:'Same URL already in: ',sameurl:'Same URL',fromtext:'From the node text (cannot be removed here)',none:'No properties to list yet',other:'Other',addp:'Add property',pkey:'key',pval:'value (search nodes)',cyc:'Cycle links removed: ',tkhelp:'Left-click the icon: complete / restore. Right-click: cycle through states in order. Press Ctrl+Enter while editing to turn a node into a task. Edit the properties of this node to customize states, done states and icons; any node with trait:: is a definition.',undo:'Undo',json:'JSON data: copy to back up, or paste and load (replaces current data).',load:'Load',close:'Close',bad:'Invalid format: expected JSON like {"b":{...}}',bg:'Background',fg:'Text',hl:'Highlight',pre:{浅:'Light',深:'Dark',琥珀:'Amber'}}};
+const T={zh:{today:'今天',back:'后退',fwd:'前进',theme:'主题与语言',data:'数据',search:'搜索 (Ctrl+K 或 /)',pin:'钉到侧边栏',unpin:'取消钉住',addk:'添加子节点',adds:'添加到侧边栏',par:'父节点',refs:'被引用于',time:'创建 → 更新',side:'侧边栏',nopar:'无父节点',newb:'新建',sub:'选中的节点将作为子树挂到这里',undone:'已撤销',redone:'已重做',deleted:'已删除',unl:'从此处移除（节点保留，可搜索找回）',unlinked:'已解除链接',delp:'移除这个属性',lit:'纯文本',list:'列表',dup:'已有相同网址的节点：',sameurl:'同一网址',newd:'日期',ext:'外链',editp:'编辑这个属性',fromtext:'来自文字（不可在这里删除）',none:'还没有可列出的属性',other:'其他',addp:'添加属性',pkey:'属性名',pval:'值（搜索节点）',cyc:'已断开循环链接：',tkhelp:'左键点前面的图标：完成/恢复；右键：按 states 的顺序切换。编辑时按 Ctrl+Enter 把当前节点变成任务。改本节点的属性即可自定义状态、完成状态和图标；任何带 trait:: 的节点都是一个定义。',undo:'撤销',json:'JSON 数据：复制备份，或粘贴后载入（会覆盖当前数据）。',load:'载入',close:'关闭',bad:'格式不对：需要 {"b":{...}} 形式的 JSON',bg:'背景',fg:'文字',hl:'高亮',pre:{浅:'浅',深:'深',琥珀:'琥珀'}},
+ en:{today:'Today',back:'Back',fwd:'Forward',theme:'Theme & language',data:'Data',search:'Search (Ctrl+K or /)',pin:'Pin to sidebar',unpin:'Unpin',addk:'Add child',adds:'Add to sidebar',par:'Parents',refs:'Referenced by',time:'Created → Updated',side:'Sidebar',nopar:'no parent',newb:'New',sub:'The chosen node will be attached here as a subtree',undone:'Undone',redone:'Redone',deleted:'Deleted',unl:'Detach from here (node is kept; find it via search)',unlinked:'Detached',delp:'Remove this property',lit:'Plain text',list:'Lists',dup:'Same URL already in: ',sameurl:'Same URL',newd:'Date',ext:'External link',editp:'Edit this property',fromtext:'From the node text (cannot be removed here)',none:'No properties to list yet',other:'Other',addp:'Add property',pkey:'key',pval:'value (search nodes)',cyc:'Cycle links removed: ',tkhelp:'Left-click the icon: complete / restore. Right-click: cycle through states in order. Press Ctrl+Enter while editing to turn a node into a task. Edit the properties of this node to customize states, done states and icons; any node with trait:: is a definition.',undo:'Undo',json:'JSON data: copy to back up, or paste and load (replaces current data).',load:'Load',close:'Close',bad:'Invalid format: expected JSON like {"b":{...}}',bg:'Background',fg:'Text',hl:'Highlight',pre:{浅:'Light',深:'Dark',琥珀:'Amber'}}};
 let LANG=db.lang||(/^zh/.test(navigator.language)?'zh':'en');
 const L=k=>T[LANG][k],svg=p=>`<svg viewBox="0 0 16 16">${p}</svg>`;
-const IC={back:'<path d="M10 3L5 8l5 5"/>',fwd:'<path d="M6 3l5 5-5 5"/>',today:'<circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/>',th:'<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/>',data:'<ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4"/>',pin:'<path d="M9.5 2.5l4 4-2 1-2 2 .5 3-1 1-2.5-2.5L3 14.5l-.5-.5 3.5-3.5L3.5 8l1-1 3 .5 2-2z"/>',plus:'<path d="M8 3v10M3 8h10"/>',lst:'<path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/>'};
+const IC={back:'<path d="M10 3L5 8l5 5"/>',fwd:'<path d="M6 3l5 5-5 5"/>',today:'<circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/>',th:'<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/>',data:'<ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4"/>',pin:'<path d="M9.5 2.5l4 4-2 1-2 2 .5 3-1 1-2.5-2.5L3 14.5l-.5-.5 3.5-3.5L3.5 8l1-1 3 .5 2-2z"/>',plus:'<path d="M8 3v10M3 8h10"/>',lst:'<path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/>',edit:'<path d="M3 13l.8-3L11 2.8 13.2 5 6 12.2z"/>'};
 function applyLang(){document.documentElement.lang=LANG;[['today','today'],['lst','list'],['back','back'],['fwd','fwd'],['th','theme'],['data','data']].forEach(([id,k])=>{const b=$('#'+id);b.innerHTML=svg(IC[id==='th'?'th':id]);b.title=L(k)});
   $('#q').placeholder=L('search');$('#mp').textContent=L('json');$('#load').textContent=L('load');$('#close').textContent=L('close')}
 const dayId=()=>{const d=new Date(now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);if(!B['d'+d])B['d'+d]={t:d,c:[],ct:now(),ut:now()};if(!B.side)B.side={t:'sidebar',c:[]};return 'd'+d};
@@ -125,8 +125,41 @@ function sameHtml(id){const us=effm(B[id]).filter(x=>x[0]==='url'&&x[1][0]==='@'
   const os=Object.keys(B).filter(k=>k!==id&&k!=='side'&&effm(B[k]).some(x=>x[0]==='url'&&x[1][0]==='@'&&us.includes(normUrl(x[1].slice(1)))));if(!os.length)return '';
   return '<div class="meta"><span title="'+esc(L('sameurl'))+'">=</span>'+os.map(r=>'<div class="bl">'+ctxHtml(r)+`<div class="bt" data-go="${r}">${esc(lab(r,100))}</div></div>`).join('')+'</div>'}
 function dupWarn(id){const u=urlOf(B[id].t);if(!u)return;const n=normUrl(u),o=Object.keys(B).find(k=>k!==id&&k!=='side'&&effm(B[k]).some(x=>x[0]==='url'&&x[1][0]==='@'&&normUrl(x[1].slice(1))===n));if(o)toast(L('dup')+lab(o,24))}
-function propsHtml(id){const m=effm(B[id]),ns=(B[id].m||[]).length;return '<div class="meta" id="props">'+m.map(([k,v],i)=>{const d=TR.find(x=>x.match===k&&x.render==='state');return `<div class="pl"><span class="pkey">${esc(k)}</span>${v[0]==='='?`<span>${esc(vlab(v))}</span>`:v[0]==='@'?`<a class="ext" href="${esc(v.slice(1))}" target="_blank" rel="noopener">${esc(v.slice(1,70))}</a>`:`<a class="ref" data-go="${v}">${d?iconH(d,v)+' ':''}${esc(lab(v,60))}</a>`}${i<ns?`<span class="xp" data-delp="${i}" title="${esc(L('delp'))}">\u00d7</span>`:`<span class="xp" style="opacity:.6;cursor:default" title="${esc(L('fromtext'))}">\u2022</span>`}</div>`}).join('')+`<div id="addprow"><button id="addp" title="${esc(L('addp'))}">${svg(IC.plus)}</button></div></div>`}
-function addp(){const r=$('#addprow');
+function propsHtml(id){const m=effm(B[id]),ns=(B[id].m||[]).length;return '<div class="meta" id="props">'+m.map(([k,v],i)=>{const d=TR.find(x=>x.match===k&&x.render==='state');return `<div class="pl"><span class="pkey">${esc(k)}</span>${v[0]==='='?`<span>${esc(vlab(v))}</span>`:v[0]==='@'?`<a class="ext" href="${esc(v.slice(1))}" target="_blank" rel="noopener">${esc(v.slice(1,70))}</a>`:`<a class="ref" data-go="${v}">${d?iconH(d,v)+' ':''}${esc(lab(v,60))}</a>`}${i<ns?`<span class="xp" data-editp="${i}" title="${esc(L('editp'))}">${svg(IC.edit)}</span><span class="xp" data-delp="${i}" title="${esc(L('delp'))}">\u00d7</span>`:`<span class="xp" style="opacity:.6;cursor:default" title="${esc(L('fromtext'))}">\u2022</span>`}</div>`}).join('')+`<div id="addprow"><button id="addp" title="${esc(L('addp'))}">${svg(IC.plus)}</button></div></div>`}
+function parseDate(q){const m=/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/.exec((q||'').trim());if(!m)return null;const y=+m[1],mo=+m[2],d=+m[3],t=new Date(y,mo-1,d);if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)return null;return y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+function mkDay(iso){const id='d'+iso;if(!B[id])B[id]={t:iso,c:[],ct:now(),ut:now()};return id}
+function addp(idx){const r=$('#addprow'),f=hist[hi],cur=idx!=null?(B[f].m||[])[idx]:null;
+  const pre=cur?(cur[1][0]==='='||cur[1][0]==='@'?cur[1]:vlab(cur[1])):'';
+  r.innerHTML=`<input id="pk" list="kl" placeholder="${esc(L('pkey'))}" value="${cur?esc(cur[0]):''}"><datalist id="kl">${[...new Set(TR.map(d=>d.match))].map(k=>`<option value="${esc(k)}">`).join('')}</datalist> <input id="pv" placeholder="${esc(L('pval'))}" value="${esc(pre)}">`;
+  const pk=$('#pk'),pv=$('#pv'),vp=$('#vp');let cands=[],sel=0;(cur?pv:pk).focus();if(cur)pv.select();
+  const build=()=>{const q=pv.value.trim(),k=pk.value.trim(),d=TR.find(x=>x.match===k&&x.render==='state'),o=[];
+    if(!q)return d?d.states.map(id=>({k:'node',id})):[];
+    if(q[0]==='=')return q.length>1?[{k:'lit',v:q,label:'\uff1d '+L('lit')+' \u201c'+q.slice(1)+'\u201d'}]:[];
+    if(q[0]==='@')return q.length>1?[{k:'url',v:q,label:'\u2197 '+L('ext')+' '+q.slice(1)}]:[];
+    const iso=parseDate(q),isUrl=/^https?:\/\//i.test(q);
+    if(isUrl)o.push({k:'url',v:'@'+q,label:'\u2197 '+L('ext')+' '+q});
+    if(iso&&!B['d'+iso])o.push({k:'date',iso,label:'\u25f7 '+L('newd')+' '+iso});
+    const ql=q.toLowerCase();
+    o.push(...[...(d?d.states.filter(s=>lab(s).toLowerCase().includes(ql)):[]),...search(q,6,f)].filter((v,i,a)=>a.indexOf(v)===i).map(id=>({k:'node',id})));
+    if(!iso&&!isUrl)o.push({k:'new',label:'\uff0b '+L('newb')+' \u201c'+q+'\u201d'});
+    o.push({k:'lit',v:'='+q,label:'\uff1d '+L('lit')+' \u201c'+q+'\u201d'});return o};
+  const draw=()=>{cands=build();if(sel>=cands.length)sel=0;
+    vp.innerHTML=cands.map((c,i)=>`<div class="it${i===sel?' on':''}" data-vp="${i}">${c.k==='node'?itemHtml(c.id):'<b>'+esc(c.label)+'</b>'}</div>`).join('');
+    const b=pv.getBoundingClientRect();vp.style.left=b.left+'px';vp.style.top=(b.bottom+304>innerHeight?Math.max(0,b.top-304):b.bottom+4)+'px';vp.hidden=!cands.length};
+  const fin=c=>{const k=pk.value.trim();if(!k||!c)return;snap();let v;
+    if(c.k==='node')v=c.id;else if(c.k==='date')v=mkDay(c.iso);else if(c.k==='new')v=mk(pv.value.trim());else v=c.v;
+    const m=B[f].m=B[f].m||[];
+    if(cur&&m[idx])m[idx]=[k,v];else{const isSt=TR.some(x=>x.match===k&&x.render==='state'),e=isSt&&m.find(a=>a[0]===k);e?e[1]=v:m.push([k,v])}
+    B[f].ut=now();vp.hidden=true;render()};
+  vp.onmousedown=e=>{e.preventDefault();const t=e.target.closest('[data-vp]');if(t)fin(cands[+t.dataset.vp])};
+  pk.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pv.focus()}else if(e.key==='Escape')render()};
+  pv.oninput=()=>{sel=0;draw()};pv.onfocus=draw;
+  pv.onblur=()=>setTimeout(()=>{const a=document.activeElement;if(a!==pk&&a!==pv)vp.hidden=true},150);
+  pv.onkeydown=e=>{const n=cands.length;
+    if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%(n||1);draw()}else if(e.key==='ArrowUp'){e.preventDefault();sel=(sel+n-1)%(n||1);draw()}
+    else if(e.key==='Enter'){e.preventDefault();fin(cands[sel])}else if(e.key==='Escape'){vp.hidden=true;render()}};
+  if(cur)draw()}
+function addpOld(){const r=$('#addprow');
   r.innerHTML=`<input id="pk" list="kl" placeholder="${esc(L('pkey'))}"><datalist id="kl">${[...new Set(TR.map(d=>d.match))].map(k=>`<option value="${esc(k)}">`).join('')}</datalist> <input id="pv" placeholder="${esc(L('pval'))}">`;
   const pk=$('#pk'),pv=$('#pv'),vp=$('#vp');let items=[],sel=0;pk.focus();
   const draw=()=>{const q=pv.value,ql=q.toLowerCase(),d=TR.find(x=>x.match===pk.value.trim()&&x.render==='state');
@@ -247,11 +280,11 @@ function keys(e,ta){
     if(e.key==='ArrowUp'){e.preventDefault();pop.sel=(pop.sel+n-1)%(n||1);return drawPop()}
     if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();return n&&pick(pop.sel)}
     if(e.key==='Escape'){e.preventDefault();return closePop()}}
-  const id=ta.dataset.id,p=ta.dataset.p,g=ta.dataset.g,s=ta.dataset.s,sib=p?B[p].c:null,i=sib?sib.indexOf(id):-1,fe=(a,b)=>focusEdit(a,b,s);
+  const id=ta.dataset.id,p=ta.dataset.p,g=ta.dataset.g,s=ta.dataset.s,sib=p?B[p].c:null,i=sib?sib.indexOf(id):-1,fe=(a,b,o)=>focusEdit(a,b,s,o);
   if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();return taskKey(ta)}
   if(e.key==='Enter'&&!e.shiftKey&&p&&g&&!ta.value&&!B[id].c.length){e.preventDefault();snap();sib.splice(i,1);const gi=B[g].c.indexOf(p);B[g].c.splice(gi+1,0,id);return fe(id,g)}
-  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();snap();const n=mk('');
-    if(p===''){B[id].c.unshift(n);B[id].f=0;fe(n,id)}else{sib.splice(i+1,0,n);fe(n,p)}}
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();snap();const a0=ta.selectionStart,a1=ta.selectionEnd,n=mk(ta.value.slice(a1));B[id].t=ta.value.slice(0,a0);B[id].ut=now();const op=B[id].c.length&&(s?B[id].sx:!B[id].f);
+    if(p===''||op){B[id].c.unshift(n);B[id].f=0;B[id].sx=1;fe(n,id,0)}else{sib.splice(i+1,0,n);fe(n,p,0)}}
   else if(e.key==='Tab'&&p){e.preventDefault();
     if(!e.shiftKey&&i>0&&canChild(sib[i-1],id)){snap();const pv=sib[i-1];sib.splice(i,1);B[pv].c.push(id);B[pv].f=0;B[pv].sx=1;fe(id,pv)}
     else if(e.shiftKey&&g){snap();sib.splice(i,1);const gi=B[g].c.indexOf(p);B[g].c.splice(gi+1,0,id);fe(id,g)}}
@@ -275,7 +308,7 @@ function closePop(){pop=null;$('#pop').hidden=true}
 function drawPop(){const el=$('#pop'),r=pop.ta.getBoundingClientRect(),n=pop.items.length;
   el.innerHTML=(pop.mode==='sub'?'<div class="it" style="color:var(--dim);cursor:default">'+L('sub')+'</div>':'')
    +pop.items.map((id,i)=>`<div class="it ${i===pop.sel?'on':''}" data-pick="${i}">${itemHtml(id)}</div>`).join('')
-   +(pop.mode==='ref'&&pop.q.trim()?`<div class="it ${pop.sel===n?'on':''}" data-pick="${n}"><b>＋ ${L('newb')} “${esc(pop.q)}”</b></div>`:'');
+   +(pop.mode==='ref'&&pop.q.trim()?`<div class="it ${pop.sel===n?'on':''}" data-pick="${n}"><b>＋ ${parseDate(pop.q)?L('newd')+' '+parseDate(pop.q):L('newb')+' “'+esc(pop.q)+'”'}</b></div>`:'');
   el.style.left=Math.min(r.left,innerWidth-300)+'px';el.style.top=(r.bottom+304>innerHeight?Math.max(0,r.top-304):r.bottom+4)+'px';el.hidden=false}
 function pick(i){const {ta,start,q,items,mode}=pop,id=ta.dataset.id,p=ta.dataset.p,end=ta.selectionStart;
   if(mode==='sub'){const t=items[i];if(!t)return;closePop();snap();
@@ -283,19 +316,19 @@ function pick(i){const {ta,start,q,items,mode}=pop,id=ta.dataset.id,p=ta.dataset
     if(rest.trim()===''&&p&&canChild(p,t)){const a=B[p].c;a[a.indexOf(id)]=t;orphan(id)}
     else if(canChild(id,t)){B[id].t=rest;B[id].c.unshift(t);B[id].f=0;B[id].sx=1}
     return render()}
-  const nid=i>=items.length?mk(q.trim()):items[i],l=lab(nid,30).replace(/[\[\]|]/g,''),ins='[['+nid+'|'+l+']]';
+  const nid=i>=items.length?(parseDate(q)?mkDay(parseDate(q)):mk(q.trim())):items[i],l=lab(nid,30).replace(/[\[\]|]/g,''),ins='[['+nid+'|'+l+']]';
   ta.value=ta.value.slice(0,start)+ins+ta.value.slice(end);B[id].t=ta.value;
   ta.setSelectionRange(start+ins.length,start+ins.length);fit(ta);closePop();save();ta.focus()}
 $('#pop').addEventListener('mousedown',e=>{e.preventDefault();const t=e.target.closest('[data-pick]');if(t&&pop)pick(+t.dataset.pick)});
 
 // search bar
 const qb=$('#q'),res=$('#res');let rs=[],qsel=0;
-const drawRes=()=>{const v=qb.value;res.innerHTML=rs.map((id,i)=>`<div class="it${i===qsel?' on':''}" data-open="${id}">${itemHtml(id)}</div>`).join('')+`<div class="it${qsel===rs.length?' on':''}" data-new><b>＋ ${L('newb')} “${esc(v)}”</b></div>`;res.hidden=false;const on=res.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'})};
+const drawRes=()=>{const v=qb.value;res.innerHTML=rs.map((id,i)=>`<div class="it${i===qsel?' on':''}" data-open="${id}">${itemHtml(id)}</div>`).join('')+`<div class="it${qsel===rs.length?' on':''}" data-new><b>＋ ${parseDate(v)?L('newd')+' '+parseDate(v):L('newb')+' “'+esc(v)+'”'}</b></div>`;res.hidden=false;const on=res.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'})};
 qb.oninput=()=>{const v=qb.value;if(!v.trim()){res.hidden=true;return}rs=search(v,8);qsel=0;drawRes();return;
   res.innerHTML=rs.map(id=>`<div class="it" data-open="${id}">${itemHtml(id)}</div>`).join('')+`<div class="it" data-new><b>＋ ${L('newb')} “${esc(v)}”</b></div>`;res.hidden=false};
 qb.onblur=()=>setTimeout(()=>res.hidden=true,150);
 const done=()=>{qb.value='';res.hidden=true;qb.blur()};
-const newNode=v=>{snap();const n=mk(v);done();go(n)};
+const newNode=v=>{snap();const iso=parseDate(v),n=iso?mkDay(iso):mk(v);done();go(n)};
 qb.onkeydown=e=>{if(e.key==='Escape')done();
   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!qb.value.trim())return;e.preventDefault();const n=rs.length+1;qsel=(qsel+(e.key==='ArrowDown'?1:n-1))%n;drawRes()}
   else if(e.key==='Enter'){e.preventDefault();const v=qb.value.trim();if(!v)return;
@@ -323,6 +356,7 @@ document.addEventListener('drop',e=>{const x=tgt(e);clr();if(!x)return;e.prevent
 // clicks & keys
 document.addEventListener('click',e=>{const t=e.target;
   const lk=t.closest('[data-lk]');if(lk){view.key=lk.dataset.lk;return render()}
+  const ed=t.closest('[data-editp]');if(ed)return addp(+ed.dataset.editp);
   if(t.closest('#addp'))return addp();
   const dp=t.closest('[data-delp]');if(dp){snap();B[hist[hi]].m.splice(+dp.dataset.delp,1);return render()}
   const st=t.closest('[data-st]');if(st){const d=TR.find(x=>x.name===st.dataset.tr),sid=st.dataset.st;if(d){const cur=getm(sid,d.match);setProp(sid,d.match,d.done.has(cur)?d.states[0]:(d.states.find(s=>d.done.has(s))||d.states[d.states.length-1]))}return}
